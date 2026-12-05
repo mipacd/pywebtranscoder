@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}pywebtranscoder{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('main.index') }}">&#9654; pywebtranscoder</a>
+    <span class="brand-sub">Web-based video transcoding and live streaming</span>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <div id="log-modal" class="modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="log-title">Log</span>
+        <button class="modal-close" type="button">&#10005;</button>
+      </div>
+      <pre></pre>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

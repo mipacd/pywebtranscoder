@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Add video | pywebtranscoder{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('main.index') }}">&larr; Back to dashboard</a>
+<h2>Add New Static Video</h2>
+<form id="video-form" class="card form">
+  <fieldset>
+    <legend>Input</legend>
+    <label>Job name <input name="name" placeholder="optional"></label>
+    <div class="radio-row">
+      <label><input type="radio" name="source_type" value="upload" checked> Upload video / image</label>
+      <label><input type="radio" name="source_type" value="slideshow"> Image slideshow</label>
+      <label><input type="radio" name="source_type" value="url"> Fetch from URL / YouTube</label>
+    </div>
+    <label data-role="file-wrap">Media file(s)
+      <input type="file" name="file" accept="video/*,audio/*,image/*" multiple>
+    </label>
+    <p class="help" data-role="upload-help">Select one file, or several videos to join them into one video.
+      A single image is processed as an image.</p>
+    <label data-role="slideshow-wrap" hidden>Images or archive
+      <input type="file" name="slides"
+             accept="image/*,.zip,.7z,.tar,.gz,.tgz,.bz2,.xz" multiple>
+    </label>
+    <p class="help" data-role="slideshow-help" hidden>
+      Upload image files, or a .zip / .7z / tarball containing them. The
+      <em>Frame rate</em> field below sets how many seconds each slide is shown.
+    </p>
+    <label data-role="url-wrap" hidden>Video, image or YouTube URL
+      <input name="input_url" placeholder="https://www.youtube.com/watch?v=… or https://example.com/video.mp4 or …/photo.jpg">
+    </label>
+    <p class="help" data-role="url-help" hidden>
+      YouTube links are fetched with yt-dlp. A live broadcast is recorded until it ends
+      (or until you press “Stop recording”); leave the job name blank to use the video title.
+    </p>
+  </fieldset>
+  <fieldset>
+    <legend>Output</legend>
+    <div class="grid" data-role="image-output" hidden>
+      <label>Image format <select name="image_format" data-role="image-format"></select></label>
+    </div>
+    {% include "_encode_fields.html" %}
+    <label class="check">
+      <input type="checkbox" name="super_resolution" value="1" data-role="super-res">
+      <span>Super Resolution</span>
+    </label>
+    <p class="help" data-role="sr-help"></p>
+    <div class="grid" data-role="container-wrap">
+      <label>Container <select name="container" data-role="container"></select></label>
+    </div>
+  </fieldset>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Start transcode</button>
+    <a class="btn" href="{{ url_for('main.index') }}">Cancel</a>
+  </div>
+  <p class="form-error" id="form-error"></p>
+</form>
+{% endblock %}
+{% block scripts %}<script>FFW.initVideoForm();</script>{% endblock %}

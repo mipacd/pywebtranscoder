@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Edit live stream | pywebtranscoder{% endblock %}
+{% block content %}
+{% set mode = 'edit' %}
+<a class="back-link" href="{{ url_for('main.index') }}">&larr; Back to dashboard</a>
+<h2>Edit Live Stream</h2>
+<form id="stream-form" class="card form" data-sid="{{ sid }}">
+  {% include "_stream_fields.html" %}
+  <label class="check">
+    <input type="checkbox" name="autostart" value="1" checked>
+    <span>Start now (restarts the stream if it is already running)</span>
+  </label>
+  <p class="help">Saving applies the new configuration and clears existing HLS/DASH segments.</p>
+  <div class="form-actions">
+    <label class="check form-actions-check">
+      <input type="checkbox" name="autostart" value="1" checked>
+      <span>Start now (restarts the stream if it is already running)</span>
+    </label>
+    <button type="submit" class="btn btn-primary">Save changes</button>
+    <a class="btn" href="{{ url_for('main.index') }}">Cancel</a>
+  </div>
+  <p class="form-error" id="form-error"></p>
+</form>
+{% endblock %}
+{% block scripts %}<script>FFW.initStreamEditForm("{{ sid }}");</script>{% endblock %}

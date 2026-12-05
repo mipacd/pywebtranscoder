@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Add live stream | pywebtranscoder{% endblock %}
+{% block content %}
+{% set mode = 'add' %}
+<a class="back-link" href="{{ url_for('main.index') }}">&larr; Back to dashboard</a>
+<h2>Add New Live Stream</h2>
+<form id="stream-form" class="card form">
+  {% include "_stream_fields.html" %}
+  <div class="form-actions">
+    <label class="check form-actions-check">
+      <input type="checkbox" name="autostart" value="1" checked>
+      <span>Start now</span>
+    </label>
+    <button type="submit" class="btn btn-primary">Add stream</button>
+    <a class="btn" href="{{ url_for('main.index') }}">Cancel</a>
+  </div>
+  <p class="form-error" id="form-error"></p>
+</form>
+{% endblock %}
+{% block scripts %}<script>FFW.initStreamForm();</script>{% endblock %}

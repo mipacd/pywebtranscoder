@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<button id="monitor-toggle" class="monitor-toggle" type="button">Monitoring &#9664;</button>
+<aside id="monitor-pane" class="monitor-pane">
+  <div class="monitor-head">
+    <h3>Monitoring</h3>
+    <button class="monitor-close" type="button" aria-label="Close">&#10005;</button>
+  </div>
+  <div class="monitor-actions">
+    <button class="btn btn-xs" type="button" data-role="add-video-metric">Add new video metric</button>
+    <button class="btn btn-xs" type="button" data-role="add-system-metric">Add new system metric</button>
+  </div>
+  <div class="monitor-body">
+    <div id="monitor-forms"></div>
+    <div id="monitor-charts"></div>
+  </div>
+</aside>
+<div class="tabs">
+  <button class="tab" data-tab="live">Live Video</button>
+  <button class="tab" data-tab="static">Static Video</button>
+  <button class="tab" data-tab="map">Map</button>
+</div>
+<section id="tab-live" class="tab-panel">
+  <div class="panel-head">
+    <h2>Live Streams</h2>
+    <span class="head-actions">
+      <a class="btn btn-primary" href="{{ url_for('main.new_stream_page') }}">+ Add new stream</a>
+      <a class="btn btn-primary" href="{{ url_for('main.new_mosaic_page') }}">+ Add new mosaic</a>
+    </span>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th><th>Source</th><th>Output</th><th>Progress</th><th>Status</th>
+          <th class="col-actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="streams-body"><tr><td colspan="6" class="empty">Loading&hellip;</td></tr></tbody>
+    </table>
+  </div>
+</section>
+<section id="tab-static" class="tab-panel">
+  <div class="panel-head">
+    <h2>Static Video Jobs</h2>
+    <a class="btn btn-primary" href="{{ url_for('main.new_video_page') }}">+ Add new video</a>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Name</th><th>Source</th><th>Output</th><th>Progress</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="jobs-body"><tr><td colspan="6" class="empty">Loading&hellip;</td></tr></tbody>
+    </table>
+  </div>
+</section>
+<section id="tab-map" class="tab-panel">
+  <div class="panel-head">
+    <h2>Camera Map</h2>
+  </div>
+  <div id="camera-map" class="camera-map"></div>
+  <p class="help" id="map-empty" hidden>
+    No streams have a location set yet. Add a latitude and longitude in the stream configuration.
+  </p>
+</section>
+{% endblock %}
+{% block scripts %}<script>FFW.initDashboard();</script>{% endblock %}

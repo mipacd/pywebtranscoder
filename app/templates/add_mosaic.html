@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Add mosaic | pywebtranscoder{% endblock %}
+{% block content %}
+{% set video_only = true %}
+<a class="back-link" href="{{ url_for('main.index') }}">&larr; Back to dashboard</a>
+<h2>Add New Mosaic</h2>
+<form id="mosaic-form" class="card form">
+  <fieldset>
+    <legend>Inputs</legend>
+    <div id="mosaic-inputs">
+      <div class="mosaic-input-row">
+        <input name="inputs" class="mosaic-input-url"
+               placeholder="rtsp://… | rtmp://… | https://stream.m3u8">
+        <button type="button" class="btn btn-xs mosaic-remove-input">Remove</button>
+      </div>
+      <div class="mosaic-input-row">
+        <input name="inputs" class="mosaic-input-url"
+               placeholder="rtsp://… | rtmp://… | https://stream.m3u8">
+        <button type="button" class="btn btn-xs mosaic-remove-input">Remove</button>
+      </div>
+    </div>
+    <button type="button" class="btn btn-xs" id="mosaic-add-input">+ Add input</button>
+    <p class="help">Each input is a direct ffmpeg-compatible streaming URL.
+      YouTube links are not supported in mosaics, and every input must stay reachable.</p>
+  </fieldset>
+  <fieldset>
+    <legend>Grid &amp; output</legend>
+    <label>Mosaic name <input name="name" placeholder="camera-wall"></label>
+    <div class="grid">
+      <label>Grid columns
+        <input class="no-spin" name="grid_cols" type="number" min="1" max="6" value="2">
+      </label>
+      <label>Grid rows
+        <input class="no-spin" name="grid_rows" type="number" min="1" max="6" value="2">
+      </label>
+    </div>
+    {% include "_encode_fields.html" %}
+    <div class="grid">
+      <label>Output streaming format <select name="output_format" data-role="live-format"></select></label>
+      <label data-role="outurl-wrap" hidden>Destination URL <input name="output_url" data-role="outurl"></label>
+    </div>
+    <p class="help" data-role="format-hint"></p>
+  </fieldset>
+  <div class="form-actions">
+    <label class="check form-actions-check">
+      <input type="checkbox" name="autostart" value="1" checked>
+      <span>Start now</span>
+    </label>
+    <button type="submit" class="btn btn-primary">Add mosaic</button>
+    <a class="btn" href="{{ url_for('main.index') }}">Cancel</a>
+  </div>
+  <p class="form-error" id="form-error"></p>
+</form>
+{% endblock %}
+{% block scripts %}<script>FFW.initMosaicForm();</script>{% endblock %}

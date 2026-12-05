@@ -1,0 +1,57 @@
+services:
+  pywebtranscoder:
+    build: .
+    container_name: pywebtranscoder
+    pid: "host"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+    environment:
+      - MAX_UPLOAD_MB=20480
+      - MAX_CONCURRENT_JOBS=2
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      # --- monitoring ---
+      - METRICS_ENABLED=1
+      - METRICS_INTERVAL=300            # seconds between samples
+      - METRICS_RETENTION_DAYS=30
+      - INFLUXDB_URL=http://influxdb:8086
+      - INFLUXDB_ORG=pywebtranscoder
+      - INFLUXDB_BUCKET=metrics
+      - INFLUXDB_TOKEN=pywebtranscoder-token   # CHANGE ME in production
+      # - TRUST_PROXY=1
+      # - SKIP_ENCODER_PROBE=1
+    depends_on:
+      - influxdb
+    ulimits:
+      nofile:
+        soft: 4096
+        hard: 4096
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # devices:
+    #   - /dev/dri:/dev/dri
+    # group_add:
+    #   - video
+  influxdb:
+    image: influxdb:2.7
+    container_name: pywebtranscoder-influxdb
+    volumes:
+      - ./data/influxdb/data:/var/lib/influxdb2
+      - ./data/influxdb/config:/etc/influxdb2
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=changeme-please
+      - DOCKER_INFLUXDB_INIT_ORG=pywebtranscoder
+      - DOCKER_INFLUXDB_INIT_BUCKET=metrics
+      - DOCKER_INFLUXDB_INIT_RETENTION=30d
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=pywebtranscoder-token   # CHANGE ME
+    restart: unless-stopped

@@ -1,0 +1,40 @@
+<div class="grid" data-role="codec-grid">
+  <label>Video codec <select name="codec" data-role="codec"></select></label>
+  <label data-role="accel-wrap">Encoder <select name="accel" data-role="accel"></select></label>
+  {% if not video_only %}
+  <label>Audio codec <select name="audio" data-role="audio"></select></label>
+  <label data-role="audio-channels-wrap">Audio channels
+    <select name="audio_channels" data-role="audio-channels"></select>
+  </label>
+  {% endif %}
+  <label data-role="bitrate-wrap">Video bitrate
+    <input name="bitrate" data-role="bitrate" placeholder="6M (blank = quality based)">
+  </label>
+  <label data-role="preset-wrap">Speed preset (x264 / x265 / VP8 / VP9)
+    <select name="preset" data-role="preset"></select>
+  </label>
+</div>
+<div class="fps-line" data-role="framerate-wrap">
+  <label class="fps-input"><span data-role="framerate-label">Frame rate</span>
+    <input name="framerate" data-role="framerate" list="fps-list" placeholder="source">
+  </label>
+  {% if not video_only %}
+  <label class="check fps-interpolate" data-role="interpolate-wrap">
+    <input type="checkbox" name="interpolate" value="1" data-role="interpolate">
+    <span>Interpolate</span>
+  </label>
+  {% endif %}
+</div>
+<div class="res-line" data-role="resolution-wrap">
+  <label class="res-select"><span data-role="resolution-label">Resolution</span>
+    <select name="resolution" data-role="resolution"></select>
+  </label>
+  <label class="res-num" data-role="custom-w-wrap" hidden>Custom width
+    <input type="number" name="custom_width" data-role="custom-w" min="64" max="7680" step="2" placeholder="1920">
+  </label>
+  <span class="res-x" data-role="res-x" hidden>&times;</span>
+  <label class="res-num" data-role="custom-h-wrap" hidden>Custom height
+    <input type="number" name="custom_height" data-role="custom-h" min="64" max="4320" step="2" placeholder="1080">
+  </label>
+</div>
+<datalist id="fps-list"></datalist>

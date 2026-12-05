@@ -1,0 +1,50 @@
+<fieldset>
+  <legend>Input</legend>
+  <label>Stream source URL
+    <input name="input_url" required
+           placeholder="https://youtube.com/watch?v=… | rtsp://… | rtmp://… | https://stream.m3u8">
+  </label>
+  <p class="help">Any ffmpeg-compatible streaming URL (RTP, RTMP, RTSP, HLS, SRT, HTTP)
+    or a YouTube video/live URL (fetched with yt-dlp). A YouTube VOD stops automatically
+    when it has been streamed to the end.</p>
+</fieldset>
+<fieldset>
+  <legend>Output</legend>
+    <label>Stream name <input name="name" placeholder="front-door-camera (blank = YouTube title)"></label>
+  {% include "_encode_fields.html" %}
+  <div class="grid">
+    <label>Output streaming format <select name="output_format" data-role="live-format"></select></label>
+    <label data-role="outurl-wrap" hidden>Destination URL <input name="output_url" data-role="outurl"></label>
+  </div>
+  <p class="help" data-role="format-hint"></p>
+</fieldset>
+<fieldset>
+  <legend>Overlays &amp; map location (optional)</legend>
+  <div class="grid">
+    <label>Camera latitude
+      <input class="no-spin" name="latitude" type="number" step="any"
+             min="-90" max="90" placeholder="e.g. 51.5074">
+    </label>
+    <label>Camera longitude
+      <input class="no-spin" name="longitude" type="number" step="any"
+             min="-180" max="180" placeholder="e.g. -0.1278">
+    </label>
+  </div>
+  <p class="help">If both coordinates are set, the camera appears on the Map tab.</p>
+  <div class="overlay-toolbar">
+    <button type="button" class="btn btn-xs" data-role="add-image-overlay">+ Add image overlay</button>
+    <button type="button" class="btn btn-xs" data-role="add-text-overlay">+ Add text overlay</button>
+    <button type="button" class="btn btn-xs" data-role="add-datetime-overlay">+ Add datetime overlay</button>
+  </div>
+  <div class="overlay-formats" data-role="datetime-formats" hidden></div>
+  <p class="help" data-role="overlay-unavailable" hidden></p>
+  <div data-role="overlay-files" hidden></div>
+  <div class="overlay-editor" data-role="overlay-editor" hidden>
+    <div class="overlay-stage" data-role="overlay-stage"></div>
+    <p class="help">Drag a box to move it, drag a corner to resize it. Position &amp; size are
+      relative to the output frame (a fixed output resolution is required). Text scales with its
+      box. Double-click a text box to edit it. Overlays are stacked in list order.</p>
+    <div class="overlay-list" data-role="overlay-list"></div>
+  </div>
+  <input type="hidden" name="overlays" data-role="overlays-json" value="[]">
+</fieldset>
